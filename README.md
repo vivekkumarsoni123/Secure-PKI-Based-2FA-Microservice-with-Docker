@@ -74,6 +74,9 @@ openssl rsa -in student_private.pem -pubout -out student_public.pem
 
 **IMPORTANT:** Obtain `instructor_public.pem` from your instructor and place it in the project root **before building the Docker image**. The Dockerfile requires this file to be present during the build process.
 
+<img width="1375" height="938" alt="image" src="https://github.com/user-attachments/assets/1858bc6b-4979-4ffe-ba3e-36616b6759a0" />
+
+
 ### 3. Request Encrypted Seed
 
 Before running the service, you need to request an encrypted seed from the instructor API:
@@ -88,6 +91,8 @@ python scripts/request_seed.py
 ```
 
 This will create `encrypted_seed.txt` (which is gitignored and should not be committed).
+<img width="1442" height="976" alt="image" src="https://github.com/user-attachments/assets/bb533448-fdfa-4529-a66e-90e9c3d7effc" />
+
 
 ### 4. Build and Run with Docker Compose
 
@@ -101,6 +106,8 @@ docker-compose up -d
 # View logs
 docker-compose logs -f
 ```
+<img width="1911" height="1016" alt="image" src="https://github.com/user-attachments/assets/bd1fcd03-b24a-4f6f-8fec-45dbd2eb59a5" />
+
 
 The API will be available at `http://localhost:8080`.
 
@@ -129,7 +136,10 @@ Decrypts the encrypted seed and saves it to `/data/seed.txt`.
 curl -X POST http://localhost:8080/decrypt-seed \
   -H "Content-Type: application/json" \
   -d '{"encrypted_seed": "YOUR_ENCRYPTED_SEED_BASE64"}'
+
+
 ```
+<img width="1435" height="892" alt="image" src="https://github.com/user-attachments/assets/e95c9e5b-be16-4d0c-83c8-f0d0e9adb53f" />
 
 ### 2. GET `/generate-2fa`
 
@@ -147,6 +157,8 @@ Generates the current TOTP code and returns it with the remaining validity time.
 ```bash
 curl http://localhost:8080/generate-2fa
 ```
+<img width="1382" height="532" alt="image" src="https://github.com/user-attachments/assets/7e6b9263-1b9c-4474-a289-aeeab80f87b0" />
+
 
 ### 3. POST `/verify-2fa`
 
@@ -172,6 +184,8 @@ curl -X POST http://localhost:8080/verify-2fa \
   -H "Content-Type: application/json" \
   -d '{"code": "123456"}'
 ```
+<img width="1395" height="617" alt="image" src="https://github.com/user-attachments/assets/a966f888-e5bf-41b3-82c7-f2c202ab7ead" />
+
 
 ### 4. GET `/health`
 
@@ -183,6 +197,8 @@ Health check endpoint.
   "status": "healthy"
 }
 ```
+<img width="1383" height="481" alt="image" src="https://github.com/user-attachments/assets/9831ada0-840b-4391-84ad-8ce7d68a73f6" />
+
 
 ## Cron Job
 
@@ -202,6 +218,8 @@ The output format is:
 ```
 YYYY-MM-DD HH:MM:SS - 2FA Code: XXXXXX
 ```
+<img width="1907" height="1022" alt="image" src="https://github.com/user-attachments/assets/8f418265-0ab1-4d2b-bf6b-2b2d0ecfd131" />
+
 
 All timestamps are in UTC.
 
@@ -220,6 +238,9 @@ This script will:
 4. Output the base64-encoded encrypted signature
 
 Copy the base64 string to your submission form.
+
+<img width="1512" height="917" alt="image" src="https://github.com/user-attachments/assets/571d2bb4-6581-4a67-8a6b-d6f5631890df" />
+
 
 ## Testing Checklist
 
