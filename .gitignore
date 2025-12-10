@@ -43,4 +43,8 @@ Thumbs.db
 # Logs
 *.log
 
+#keys
+student_private.pem
+student_public.pem
+instructor_public.pem
 

@@ -64,7 +64,10 @@ def main():
         print(encrypted_b64)
         
     except Exception as e:
+        import traceback
         print(f"ERROR: {str(e)}", file=sys.stderr)
+        print(f"Full traceback:", file=sys.stderr)
+        traceback.print_exc()
         sys.exit(1)
 
 if __name__ == "__main__":
