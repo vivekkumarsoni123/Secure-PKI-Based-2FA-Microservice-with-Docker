@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - seed-data:/data
+      - cron-output:/cron
+    environment:
+      - TZ=UTC
+    restart: unless-stopped
+    # Mount key files read-only for local development
+    # Uncomment if you want to mount keys from host
+    # volumes:
+    #   - ./student_private.pem:/app/student_private.pem:ro
+    #   - ./student_public.pem:/app/student_public.pem:ro
+    #   - ./instructor_public.pem:/app/instructor_public.pem:ro
+
+volumes:
+  seed-data:
+  cron-output:
+
+

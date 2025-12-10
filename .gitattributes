@@ -1,0 +1,10 @@
+# Ensure cron file uses LF line endings
+cron/2fa-cron text eol=lf
+
+# Ensure Python files use LF
+*.py text eol=lf
+
+# Ensure shell scripts use LF
+*.sh text eol=lf
+
+
